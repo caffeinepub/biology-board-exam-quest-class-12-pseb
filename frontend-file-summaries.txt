@@ -1,0 +1,4 @@
+{
+  "frontend/src/pages/TimerMode.tsx": "45-minute countdown timer page with chapter selection, pause/resume controls, circular progress display, and completion prompt linking to streak tracker.",
+  "frontend/src/pages/BoardPaperSimulation.tsx": "Full board paper simulation with 3-hour countdown, 4 long-answer + 4 short-answer + 4 MCQ questions from all kingdoms, and chapter-wise performance breakdown on submission."
+}

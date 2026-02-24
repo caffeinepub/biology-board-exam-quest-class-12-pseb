@@ -1,0 +1,372 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Biology Board Exam Quest – Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "summary": "Build main home screen with personalized welcome, XP bar, rank badge, streak counter, and Kingdom zone navigation",
+      "acceptanceCriteria": [
+        "Home screen displays Angel's name, XP bar, rank badge, and streak",
+        "All 4 Kingdoms are accessible from the home screen",
+        "XP bar fills toward next rank threshold"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create main home screen component displaying personalized welcome header for Angel, XP progress bar with rank progression, current rank badge (Bronze/Silver/Gold/Topper), study streak counter, and four Kingdom zone quick-access buttons (Reproduction Realm, Genetics Empire, Biotechnology Lab, Ecology World). Wire generated background image frontend/public/assets/generated/bg-home.dim_1920x1080.png as the screen backdrop. Use the rank badge sprite from frontend/public/assets/generated/rank-badges.dim_512x128.png to display the current rank."
+        },
+        {
+          "path": "frontend/src/components/XPProgressBar.tsx",
+          "operation": "create",
+          "description": "Create XP progress bar component showing current XP, next rank threshold, and fill percentage. Use electric gold/yellow accent color for the filled portion consistent with the anime theme."
+        },
+        {
+          "path": "frontend/src/components/RankBadge.tsx",
+          "operation": "create",
+          "description": "Create rank badge component that displays the appropriate badge sprite from frontend/public/assets/generated/rank-badges.dim_512x128.png based on user rank (Bronze/Silver/Gold/Topper). Use CSS sprite positioning to select the correct badge."
+        },
+        {
+          "path": "frontend/src/components/KingdomButton.tsx",
+          "operation": "create",
+          "description": "Create Kingdom navigation button component displaying kingdom name and banner preview. Each button navigates to the Kingdom Map screen for the selected kingdom."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build Kingdom Map screen listing all chapters within selected kingdom with boss probability, characters, completion status, and priority highlighting",
+      "acceptanceCriteria": [
+        "Chapter cards display all required fields",
+        "Weak chapters show a priority/alert visual indicator",
+        "Tapping a chapter navigates to the Chapter Mission screen"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/KingdomMap.tsx",
+          "operation": "create",
+          "description": "Create Kingdom Map screen component that displays all chapters for the selected kingdom (Reproduction Realm, Genetics Empire, Biotechnology Lab, or Ecology World). Use the appropriate kingdom banner image as header: frontend/public/assets/generated/kingdom-reproduction.dim_800x400.png, frontend/public/assets/generated/kingdom-genetics.dim_800x400.png, frontend/public/assets/generated/kingdom-biotech.dim_800x400.png, or frontend/public/assets/generated/kingdom-ecology.dim_800x400.png based on selected kingdom."
+        },
+        {
+          "path": "frontend/src/components/ChapterCard.tsx",
+          "operation": "create",
+          "description": "Create chapter card component displaying chapter name, kingdom label, boss probability as flame icons 🔥, hero and final boss character names, completion status (locked/in-progress/completed), XP reward badge (+500 XP), and priority visual indicator for weak chapters. On click, navigate to Chapter Mission screen."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Build Chapter Mission screen with RPG structure: world intro, characters panel, level system (1/2/3), boss battle section, and XP reward",
+      "acceptanceCriteria": [
+        "All 5 sections are rendered for each chapter",
+        "Level stages visually differentiate 1/2/3 mark difficulty",
+        "Boss Battle section shows answer structure and keyword highlights",
+        "Completing a chapter awards +500 XP and updates the profile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ChapterMission.tsx",
+          "operation": "create",
+          "description": "Create Chapter Mission screen showing full RPG structure: (1) World Introduction panel with kingdom name, board importance, and probability level; (2) Characters Panel mapping hero/villain/sidekick/final boss to biological terms; (3) Level System displaying Level 1 (1-2 mark), Level 2 (3 mark), Level 3 (5 mark) missions as unlockable stages; (4) Boss Battle section listing probable 5-mark questions with answer structure outline, diagram reminder, and keywords; (5) XP reward display. Use frontend/public/assets/generated/boss-battle-alert.dim_600x300.png for Boss Battle section header."
+        },
+        {
+          "path": "frontend/src/components/WorldIntroPanel.tsx",
+          "operation": "create",
+          "description": "Create World Introduction panel component displaying kingdom name, board importance blurb, and probability level with dramatic styling."
+        },
+        {
+          "path": "frontend/src/components/CharactersPanel.tsx",
+          "operation": "create",
+          "description": "Create Characters Panel component displaying hero, villain, sidekick, and final boss with their biological term mappings in card layout."
+        },
+        {
+          "path": "frontend/src/components/LevelSystem.tsx",
+          "operation": "create",
+          "description": "Create Level System component displaying three unlockable mission stages (Level 1/2/3) with visual differentiation by mark value (1-2/3/5 marks). Each level shows mission text and unlock status."
+        },
+        {
+          "path": "frontend/src/components/BossBattleSection.tsx",
+          "operation": "create",
+          "description": "Create Boss Battle section component listing top probable 5-mark questions with answer structure outline, diagram reminder, and keyword highlights. Use red/orange accent colors for dramatic effect."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Build Rapid Revision Mode screen with 10-bullet cheat sheet, 5 probable board questions, 5 tricky terms, and Start Quiz button",
+      "acceptanceCriteria": [
+        "All 3 rapid revision sections display correctly",
+        "Quiz launch button navigates to the quiz screen for that chapter"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/RapidRevision.tsx",
+          "operation": "create",
+          "description": "Create Rapid Revision Mode screen displaying: 10-bullet cheat sheet for the chapter, 5 probable board exam questions, 5 tricky terms with brief definitions, and a Start Quiz button that navigates to the quiz screen for the chapter."
+        },
+        {
+          "path": "frontend/src/components/CheatSheet.tsx",
+          "operation": "create",
+          "description": "Create cheat sheet component displaying 10 bullet points in concise, scannable format with green success accent highlighting."
+        },
+        {
+          "path": "frontend/src/components/TrickyTermsList.tsx",
+          "operation": "create",
+          "description": "Create tricky terms list component showing 5 terms with brief definitions in card layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Build Quiz screen with 5 MCQs, 2 short-answer inputs, 1 long-answer input, submission feedback with explanations, XP award, and Mistake Tracker integration",
+      "acceptanceCriteria": [
+        "Quiz renders all question types correctly",
+        "Submission evaluates answers and shows per-question feedback",
+        "XP is updated after quiz completion",
+        "Wrong answers appear in Mistake Tracker"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Quiz.tsx",
+          "operation": "create",
+          "description": "Create Quiz screen displaying 5 MCQs (radio buttons), 2 short-answer text inputs, and 1 long-answer text input for the selected chapter. On submission, show correct/incorrect status with simple language explanation for each wrong answer. Award +50 XP for completed correct answers and add incorrect questions to Mistake Tracker."
+        },
+        {
+          "path": "frontend/src/components/MCQQuestion.tsx",
+          "operation": "create",
+          "description": "Create MCQ question component with radio button options and feedback display showing correct/incorrect status with explanation."
+        },
+        {
+          "path": "frontend/src/components/ShortAnswerQuestion.tsx",
+          "operation": "create",
+          "description": "Create short-answer question component with text input and feedback display."
+        },
+        {
+          "path": "frontend/src/components/LongAnswerQuestion.tsx",
+          "operation": "create",
+          "description": "Create long-answer question component with textarea input and feedback display."
+        },
+        {
+          "path": "frontend/src/components/QuizFeedback.tsx",
+          "operation": "create",
+          "description": "Create quiz feedback component showing per-question results, explanations for wrong answers, and total XP earned."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Build Board Exam Prediction Mode screen with high-probability topics, HOT badges, diagrams list, answer format templates, and probability-sorted chapters",
+      "acceptanceCriteria": [
+        "Mode is togglable from the home or navigation screen",
+        "High-probability topics and diagrams are prominently listed",
+        "Answer format templates are shown for top boss questions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BoardExamPrediction.tsx",
+          "operation": "create",
+          "description": "Create Board Exam Prediction Mode screen displaying: most repeated/high-probability topics with HOT badge, high-weightage diagrams list by chapter, perfect answer format templates using NCERT language, and chapters sorted by exam probability (High first). Use red/orange accent colors for HOT badges."
+        },
+        {
+          "path": "frontend/src/components/HotTopicBadge.tsx",
+          "operation": "create",
+          "description": "Create HOT topic badge component with red/orange gradient and flame icon for high-probability topics."
+        },
+        {
+          "path": "frontend/src/components/DiagramsList.tsx",
+          "operation": "create",
+          "description": "Create diagrams list component displaying high-weightage diagrams organized by chapter name."
+        },
+        {
+          "path": "frontend/src/components/AnswerFormatTemplate.tsx",
+          "operation": "create",
+          "description": "Create answer format template component showing perfect answer structure using NCERT language for top boss questions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Build Night Before Exam Mode screen with ultra-short bullet notes (max 5), high-probability topics only, diagrams list, and key definitions",
+      "acceptanceCriteria": [
+        "Mode is accessible from home screen or main nav",
+        "Only high-probability chapters and their ultra-short notes appear",
+        "Diagrams and definitions sections are clearly separated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/NightBeforeExam.tsx",
+          "operation": "create",
+          "description": "Create Night Before Exam Mode screen displaying only: ultra-short bullet notes (max 5 per chapter), high-probability topics filtered, list of diagrams to memorize, and key definitions list. Load instantly with minimal navigation. Use urgent red/orange accent colors to convey time-sensitive content."
+        },
+        {
+          "path": "frontend/src/components/UltraShortNotes.tsx",
+          "operation": "create",
+          "description": "Create ultra-short notes component displaying maximum 5 bullets per chapter in condensed, scannable format."
+        },
+        {
+          "path": "frontend/src/components/DefinitionsList.tsx",
+          "operation": "create",
+          "description": "Create definitions list component showing key term definitions in concise card layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Build Daily Study Streak Tracker screen with check-in form (chapter, time, weak areas), streak counter update, and motivational message",
+      "acceptanceCriteria": [
+        "Check-in form captures chapter, time, and weak areas",
+        "Streak count updates and is shown after submission",
+        "Motivational coach-style message appears on streak update"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DailyStreak.tsx",
+          "operation": "create",
+          "description": "Create Daily Study Streak Tracker screen with check-in form asking: which chapter completed today, how many minutes studied, and what weak areas identified. On submission, update streak counter and show motivational coach-style message with current streak count. Use gold accent color for streak counter."
+        },
+        {
+          "path": "frontend/src/components/CheckInForm.tsx",
+          "operation": "create",
+          "description": "Create daily check-in form component with chapter dropdown, time input (minutes), and weak areas text input."
+        },
+        {
+          "path": "frontend/src/components/StreakCounter.tsx",
+          "operation": "create",
+          "description": "Create streak counter component displaying current streak number with gold accent and flame/fire visual effects."
+        },
+        {
+          "path": "frontend/src/components/MotivationalMessage.tsx",
+          "operation": "create",
+          "description": "Create motivational message component showing energetic coach-style encouragement after streak update."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Build Mistake Tracker screen listing all incorrect questions with chapter name, question text, wrong answer, correct answer, explanation, and Retry button",
+      "acceptanceCriteria": [
+        "All incorrect questions from all chapters are listed",
+        "Each entry shows question, wrong answer, correct answer, and explanation",
+        "Retry button allows re-attempting individual questions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MistakeTracker.tsx",
+          "operation": "create",
+          "description": "Create Mistake Tracker screen listing all questions the user answered incorrectly across all chapters. Each entry displays: chapter name, question text, user's wrong answer, correct answer with explanation, and a Retry button that re-launches just that question."
+        },
+        {
+          "path": "frontend/src/components/MistakeEntry.tsx",
+          "operation": "create",
+          "description": "Create mistake entry component showing single incorrect question with all details (chapter, question, wrong/correct answers, explanation) and Retry button."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Build 45-Minute Timer Mode screen with countdown timer, chapter selection, pause/resume, and streak log prompt on completion",
+      "acceptanceCriteria": [
+        "Countdown timer starts at 45:00 and counts down",
+        "Timer can be paused and resumed",
+        "On completion, prompt links to daily check-in / streak log"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/TimerMode.tsx",
+          "operation": "create",
+          "description": "Create 45-Minute Timer Mode screen with countdown timer starting at 45:00, chapter selection dropdown, pause/resume controls, and on completion prompt to log session to streak tracker with streak bonus visual badge. Use electric gold accent for timer display."
+        },
+        {
+          "path": "frontend/src/components/CountdownTimer.tsx",
+          "operation": "create",
+          "description": "Create countdown timer component displaying minutes:seconds, with pause/resume controls and completion callback."
+        },
+        {
+          "path": "frontend/src/components/TimerCompletionPrompt.tsx",
+          "operation": "create",
+          "description": "Create timer completion prompt component showing streak bonus badge and link to daily check-in screen."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Build Board Paper Simulation Mode screen with timed mock exam (4 long-answer, 4 short-answer, 4 MCQs), 3-hour countdown, and chapter-wise performance breakdown",
+      "acceptanceCriteria": [
+        "Mock paper pulls questions from all 4 kingdoms",
+        "3-hour countdown timer is shown",
+        "Submission scores the paper and shows chapter-wise results"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BoardPaperSimulation.tsx",
+          "operation": "create",
+          "description": "Create Board Paper Simulation Mode screen presenting timed mock exam: 1 long-answer question (5 marks) from each of 4 kingdoms, 4 short-answer questions (3 marks each), and 4 MCQs, with 3-hour countdown timer. After submission, score the paper and display chapter-wise performance breakdown."
+        },
+        {
+          "path": "frontend/src/components/MockExamTimer.tsx",
+          "operation": "create",
+          "description": "Create 3-hour countdown timer component for mock exam with hours:minutes:seconds display."
+        },
+        {
+          "path": "frontend/src/components/PerformanceBreakdown.tsx",
+          "operation": "create",
+          "description": "Create performance breakdown component showing chapter-wise scores, total marks, and percentage after mock exam submission."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Apply anime training arc / competitive exam arena visual theme with dark battlefield background, vivid accents (gold/red/green), bold typography, glowing effects, and energetic UI copy",
+      "acceptanceCriteria": [
+        "Dark background with vivid gold/red/green accents used consistently",
+        "Chapter titles and mission headings use bold dramatic typography",
+        "All button and label copy uses energetic game-style language",
+        "Theme is applied uniformly across all screens"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Apply global anime training arc / competitive exam arena theme: dark battlefield background (deep navy or dark charcoal), vivid accent colors (electric gold/yellow for XP and ranks, red/orange for boss battles and warnings, green for success), bold dramatic typography for headings, and subtle particle/glowing border effects on key action buttons. Define CSS custom properties for theme colors and apply consistently."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind theme with anime arena colors: dark background colors (navy-900, charcoal-900), accent colors (electric-gold, boss-red, success-green), and custom font weights for dramatic typography. Extend default theme to support glowing border utilities."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create Layout component wrapping all screens with consistent anime theme styling, background effects, and energetic UI copy tone (e.g., 'ENTER THE ARENA', 'BOSS INCOMING', 'MISSION COMPLETE'). Apply dark battlefield background and ensure theme consistency."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Add bottom navigation bar with tabs for Home, Kingdoms, Exam Modes, Daily Streak, Mistake Tracker, and Timer with gold highlight on active tab",
+      "acceptanceCriteria": [
+        "All 6 navigation destinations are accessible from the nav bar",
+        "Active tab is highlighted in gold",
+        "Navigation persists across all screens"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BottomNav.tsx",
+          "operation": "create",
+          "description": "Create bottom navigation bar component with 6 tabs: Home, Kingdoms (chapter map), Exam Modes (Prediction + Night Before), Daily Streak, Mistake Tracker, and Timer. Highlight active tab with gold accent color. Include in Layout component."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Include BottomNav component in Layout so navigation persists across all screens."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Configure React Router with routes for all screens: Home, KingdomMap, ChapterMission, RapidRevision, Quiz, BoardExamPrediction, NightBeforeExam, DailyStreak, MistakeTracker, TimerMode, and BoardPaperSimulation. Wrap routes in Layout component to ensure bottom navigation and theme consistency."
+        }
+      ]
+    }
+  ]
+}

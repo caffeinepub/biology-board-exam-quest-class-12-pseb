@@ -1,0 +1,410 @@
+{
+  "kind": "build_request",
+  "title": "Biology: Board Exam Quest – Class 12 PSEB RPG Study App",
+  "projectName": "Biology Board Exam Quest",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a persistent player profile for Angel stored in the backend with fields: name (Angel), class (12th), board (PSEB), exam timeline (few days), goal (90+), current level (Intermediate), strong chapters (Reproduction basics), weak chapters (Genetics molecular part), total XP, current rank, study streak count, and mistake tracker data.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "User Name: Angel",
+          "Class: 12th",
+          "Board: PSEB",
+          "Exam Timeline: Few days",
+          "Goal: Score 90+ in Biology",
+          "Current Level: Intermediate",
+          "Strong Chapters: Reproduction basics",
+          "Weak Chapters: Genetics molecular part"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores and retrieves Angel's profile with all specified fields",
+        "XP total persists across sessions",
+        "Rank is computed from XP thresholds (Bronze/Silver/Gold/Topper)",
+        "Study streak count increments daily and persists"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a backend data model for all 12 PSEB Class 12 Biology chapters organized into 4 Kingdoms: Reproduction Realm (Sexual Reproduction in Flowering Plants, Human Reproduction, Reproductive Health), Genetics Empire (Principles of Inheritance and Variation, Molecular Basis of Inheritance, Evolution), Biotechnology Lab (Biotechnology: Principles and Processes, Biotechnology and its Applications), and Ecology World (Organisms and Populations, Ecosystem, Biodiversity and Conservation). Each chapter must store: kingdom name, boss probability level, hero/villain/sidekick/final-boss character mappings, Level 1/2/3 missions, XP reward value, rapid revision bullet points (10), probable board questions (5), tricky terms (5), and completion status per user.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "FULL SYLLABUS MAP (PSEB CLASS 12 BIOLOGY)",
+          "Reproduction Realm",
+          "Genetics Empire",
+          "Biotechnology Lab",
+          "Ecology World"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All 12 chapters are seeded with their kingdom, characters, missions, and rapid revision content",
+        "Chapter completion status can be updated per user",
+        "XP is awarded (+500 per chapter, +100 per diagram, +50 per correct quiz) and accumulated in the profile"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a backend quiz system where each chapter topic has: 5 MCQs, 2 short-answer questions, and 1 long-answer question. Store each question with correct answers and a simple plain-language explanation shown when the answer is wrong. Track which questions the user answered incorrectly in the Mistake Tracker.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Generate 5 MCQs",
+          "2 Short answer questions",
+          "1 Long answer question",
+          "If wrong: Explain in simple language.",
+          "Mistake Tracker"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Quiz submissions are evaluated and return correct/incorrect with explanation on wrong answers",
+        "XP is awarded +50 per correct quiz answer batch",
+        "Incorrect questions are recorded in user's Mistake Tracker"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a Daily Study Streak Tracker in the backend. Each day, when the user logs a session, record: chapter completed, time studied (minutes), and self-reported weak areas. Use weak area data to flag those chapters as priority (higher difficulty weighting shown in UI). Increment study streak by 1 per active day.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Ask user daily: What chapter completed? Time studied? Weak areas? Then adjust difficulty.",
+          "STUDY STREAK TRACKER"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Daily check-in stores chapter, time, and weak areas",
+        "Streak counter increments per day logged",
+        "Weak chapters marked in profile and surfaced with priority flag in chapter list"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a 45-minute Timer Mode (focus sprint) in the backend by storing timer session records: start time, chapter studied, and completion flag. The frontend can start/stop the timer and record results.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Timer Mode (45 min focus sprint)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Timer session can be created, updated, and retrieved",
+        "Completed 45-min sessions contribute to streak tracker"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build the main frontend home screen for Angel showing: a personalized welcome header (e.g., 'Welcome back, Angel ⚔️'), current XP bar with progress toward next rank, current rank badge (Bronze/Silver/Gold/Topper), today's study streak count, and quick-access buttons for the 4 Kingdom zones (Reproduction Realm, Genetics Empire, Biotechnology Lab, Ecology World).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "User Name: Angel",
+          "Rank System (Bronze → Silver → Gold → Topper)",
+          "PROGRESSION SYSTEM"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home screen displays Angel's name, XP bar, rank badge, and streak",
+        "All 4 Kingdoms are accessible from the home screen",
+        "XP bar fills toward next rank threshold"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build a Kingdom Map screen that lists all chapters within a selected kingdom. Each chapter card must display: chapter name, kingdom label, boss probability (shown as flame icons 🔥), hero and final boss character names, chapter completion status (locked/in-progress/completed), and XP reward badge (+500 XP). Weak chapters (from user profile) are visually highlighted as priority.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Boss Probability: 🔥🔥🔥🔥🔥",
+          "Hero: Pollen Grain",
+          "Final Boss: Double Fertilization",
+          "XP Reward: 500"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Chapter cards display all required fields",
+        "Weak chapters show a priority/alert visual indicator",
+        "Tapping a chapter navigates to the Chapter Mission screen"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Build a Chapter Mission screen showing the full RPG structure for a selected chapter: (1) World Introduction panel with kingdom name, board importance blurb, and probability level; (2) Characters Panel showing hero, villain, sidekick, and final boss mapped to biological terms; (3) Level System with Level 1 (1–2 mark), Level 2 (3 mark), Level 3 (5 mark board question) missions displayed as unlockable stages; (4) Boss Battle section listing the most probable 5-mark questions with answer structure outline, diagram reminder, and keywords to underline; (5) XP reward display for completing the chapter.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "World Introduction",
+          "Characters Mapping",
+          "Level System",
+          "Boss Battles",
+          "XP System",
+          "Level 1 Mission: Define microsporogenesis",
+          "Level 3 Boss: Explain double fertilization with diagram"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All 5 sections are rendered for each chapter",
+        "Level stages visually differentiate 1/2/3 mark difficulty",
+        "Boss Battle section shows answer structure and keyword highlights",
+        "Completing a chapter awards +500 XP and updates the profile"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Build a Rapid Revision Mode screen accessible from each chapter. It must display: a 10-bullet cheat sheet for the chapter, 5 probable board exam questions, and 5 tricky terms with brief definitions. Include a 'Start Quiz' button that launches the topic quiz for that chapter.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Rapid Revision Mode",
+          "10 bullet cheat sheet",
+          "5 probable board questions",
+          "5 tricky terms"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All 3 rapid revision sections display correctly",
+        "Quiz launch button navigates to the quiz screen for that chapter"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Build a Quiz screen for each chapter topic with: 5 MCQs (radio buttons), 2 short-answer text inputs, and 1 long-answer text input. On submission, show which answers were correct/incorrect with a simple language explanation for each wrong answer. Award +50 XP for completed correct answers. Incorrect questions are added to the Mistake Tracker.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Generate 5 MCQs",
+          "2 Short answer questions",
+          "1 Long answer question",
+          "If wrong: Explain in simple language.",
+          "Each correct quiz: +50 XP"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Quiz renders all question types correctly",
+        "Submission evaluates answers and shows per-question feedback",
+        "XP is updated after quiz completion",
+        "Wrong answers appear in Mistake Tracker"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Build a Board Exam Prediction Mode screen. When activated, it must: display the most repeated/high-probability topics across all chapters with a 'HOT' badge, show high-weightage diagrams to study (listed by name per chapter), display perfect answer format templates using NCERT language, and sort chapters by exam probability (High first).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Board Exam Prediction Mode",
+          "Highlight most repeated topics",
+          "Focus on high-weightage diagrams",
+          "Provide perfect answer format",
+          "Use NCERT language"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Mode is togglable from the home or navigation screen",
+        "High-probability topics and diagrams are prominently listed",
+        "Answer format templates are shown for top boss questions"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Build a Night Before Exam Mode screen. When activated, display only: ultra-short bullet notes for each chapter (max 5 bullets), high-probability topics only (filter out low-probability content), list of diagrams to memorize, and key definitions list. This mode must load instantly with no extra navigation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Night Before Exam Mode",
+          "Ultra short notes",
+          "Only high probability topics",
+          "Diagrams to memorize",
+          "Definitions list"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Mode is accessible from home screen or main nav",
+        "Only high-probability chapters and their ultra-short notes appear",
+        "Diagrams and definitions sections are clearly separated"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Build a Daily Study Streak Tracker screen (daily check-in modal or dedicated page) that asks the user: which chapter they completed today, how many minutes they studied, and what their weak areas are. On submission, update the streak counter and profile weak areas. Show a motivational message and current streak count.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Ask user daily: What chapter completed? Time studied? Weak areas?",
+          "STUDY STREAK TRACKER"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Check-in form captures chapter, time, and weak areas",
+        "Streak count updates and is shown after submission",
+        "Motivational coach-style message appears on streak update"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Build a Mistake Tracker screen listing all questions the user answered incorrectly across all chapters. Each entry must show: chapter name, question text, user's wrong answer, and the correct answer with explanation. Include a 'Retry' button per question that re-launches just that question.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Mistake Tracker"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All incorrect questions from all chapters are listed",
+        "Each entry shows question, wrong answer, correct answer, and explanation",
+        "Retry button allows re-attempting individual questions"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Build a 45-Minute Timer Mode screen with a countdown timer. The user selects a chapter to focus on, starts the 45-min sprint, and sees the timer counting down. On completion, prompt the user to log the session to the streak tracker and award a streak bonus visual badge.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Timer Mode (45 min focus sprint)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Countdown timer starts at 45:00 and counts down",
+        "Timer can be paused and resumed",
+        "On completion, prompt links to daily check-in / streak log"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Build a Board Paper Simulation Mode screen that presents a timed mock exam. Pull 1 long-answer question (5 marks) from each kingdom (4 total) and add 4 short-answer questions (3 marks each) and 4 MCQs, simulating a board paper. Show a 3-hour countdown timer. After submission, score the paper and display chapter-wise performance breakdown.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Board Paper Simulation Mode"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Mock paper pulls questions from all 4 kingdoms",
+        "3-hour countdown timer is shown",
+        "Submission scores the paper and shows chapter-wise results"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Apply an anime training arc / competitive exam arena visual theme throughout the entire app. Use a dark battlefield-style background (deep navy or dark charcoal) with vivid accent colors (electric gold/yellow for XP and ranks, red/orange for boss battles and danger warnings, green for completed/success states). Use bold dramatic typography for chapter titles and mission headings. Include subtle particle or glowing border effects on key action buttons. The tone of all UI text must be energetic, coach-like, and game-arena style (e.g., 'ENTER THE ARENA', 'BOSS INCOMING', 'MISSION COMPLETE'). Apply this theme consistently across all screens.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "UI PERSONALITY",
+          "Anime training arc",
+          "Competitive exam arena",
+          "Slightly dramatic but not cringe",
+          "Encouraging like a coach"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dark background with vivid gold/red/green accents used consistently",
+        "Chapter titles and mission headings use bold dramatic typography",
+        "All button and label copy uses energetic game-style language",
+        "Theme is applied uniformly across all screens"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Add a bottom navigation bar (or sidebar) with tabs for: Home, Kingdoms (chapter map), Exam Modes (Prediction + Night Before), Daily Streak, Mistake Tracker, and Timer. The current active tab must be visually highlighted with the gold accent color.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Board Exam Prediction Mode",
+          "Night Before Exam Mode",
+          "STUDY STREAK TRACKER",
+          "Mistake Tracker",
+          "Timer Mode"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All 6 navigation destinations are accessible from the nav bar",
+        "Active tab is highlighted in gold",
+        "Navigation persists across all screens"
+      ]
+    }
+  ],
+  "constraints": [
+    "All content must strictly follow PSEB Class 12 Biology syllabus based on NCERT — no extra theory outside syllabus",
+    "Language must remain simple, clear, and accessible for a Class 12 student",
+    "Do not use blue or purple as primary UI colors",
+    "All backend logic must reside in a single Motoko actor"
+  ],
+  "nonGoals": [
+    "AI-generated or dynamic question generation (all questions are hardcoded/seeded content)",
+    "Multiplayer or social features",
+    "External API integrations or internet-fetched content",
+    "Content outside the 12 specified PSEB Class 12 Biology chapters",
+    "Internet Identity or user authentication (single-user app for Angel)"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Dark anime-style RPG home screen background with glowing energy effects and biology motifs (DNA strands, cells, leaves) (bg-home.dim_1920x1080.png)",
+      "Kingdom banner for Reproduction Realm — floral/pollen anime art with pink and gold tones (kingdom-reproduction.dim_800x400.png)",
+      "Kingdom banner for Genetics Empire — DNA helix and chromosome anime art with blue-green and gold tones (kingdom-genetics.dim_800x400.png)",
+      "Kingdom banner for Biotechnology Lab — lab equipment and microscope anime art with teal and electric tones (kingdom-biotech.dim_800x400.png)",
+      "Kingdom banner for Ecology World — nature and ecosystem anime art with deep green and amber tones (kingdom-ecology.dim_800x400.png)",
+      "Anime-style boss battle alert graphic — dramatic red and black energy burst with glowing text frame (boss-battle-alert.dim_600x300.png)",
+      "XP rank badge icons set — four badges styled as anime medals: Bronze, Silver, Gold, Topper with glowing effects (rank-badges.dim_512x128.png)"
+    ],
+    "edits": []
+  }
+}

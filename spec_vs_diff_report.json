@@ -1,0 +1,105 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T16:17:55.115Z",
+  "summary": "The diff implements a comprehensive frontend-heavy Biology RPG study app with localStorage-based game state, all required screens, navigation, and visual theming. However, the backend (Motoko actor) is essentially a stub that imports a blob storage mixin rather than implementing any of the required backend logic. All backend requirements (REQ-1 through REQ-5) are implemented client-side in localStorage instead of a persistent Motoko backend actor. Several frontend details are also partially missing or approximated.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Create a persistent player profile for Angel stored in the backend with all specified fields. XP persists across sessions, rank computed from XP thresholds, streak increments daily and persists.",
+      "reason": "The Motoko backend (backend/main.mo) is a stub that only imports a blob storage mixin. No player profile is stored in the backend. State is stored in localStorage only, which does not meet the AC of backend storage and retrieval.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/lib/gameStore.ts"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Implement a backend data model for all 12 chapters with kingdom, characters, missions, XP reward, rapid revision, probable questions, tricky terms, and completion status per user seeded in backend.",
+      "reason": "All chapter data is hardcoded in frontend/src/lib/gameData.ts as a frontend module, not stored in or served from the Motoko backend actor. The backend has no chapter data model.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/lib/gameData.ts"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Implement a backend quiz system with 5 MCQs, 2 short-answer, 1 long-answer per chapter stored in backend with correct answers and explanations. Mistake Tracker tracked in backend.",
+      "reason": "Quiz questions are stored in the frontend gameData.ts, not the backend. Backend has no quiz evaluation logic. Mistake tracking is done in localStorage only.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/lib/gameData.ts",
+        "frontend/src/lib/gameStore.ts"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Implement Daily Study Streak Tracker in the backend storing daily check-in records (chapter, time, weak areas), incrementing streak per day, flagging weak chapters.",
+      "reason": "Streak tracking is implemented entirely in localStorage via gameStore.ts. The Motoko backend has no streak tracking logic or storage.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/lib/gameStore.ts"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Implement 45-minute Timer Mode in the backend storing timer session records (start time, chapter studied, completion flag). Completed sessions contribute to streak tracker.",
+      "reason": "Timer sessions are stored in localStorage only. The backend has no timer session data model or logic.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/lib/gameStore.ts"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Weak chapters from user profile are visually highlighted as priority on Kingdom Map.",
+      "reason": "The WEAK_CHAPTERS list in KingdomMap.tsx is hardcoded as a static array rather than derived dynamically from the user profile or streak weak areas data.",
+      "evidence": [
+        "frontend/src/pages/KingdomMap.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Full Internet Identity integration including useInternetIdentity hook, InternetIdentityProvider wrapper, and useActor hook with identity-based actor creation.",
+      "reason": "The build request non-goals explicitly state 'Internet Identity or user authentication (single-user app for Angel)'. Yet the app wraps everything in InternetIdentityProvider and includes full II login/logout infrastructure.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.83,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/BottomNav.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useGameState.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/gameData.ts",
+    "frontend/src/lib/gameStore.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/BoardExamPrediction.tsx",
+    "frontend/src/pages/BoardPaperSimulation.tsx",
+    "frontend/src/pages/ChapterMission.tsx",
+    "frontend/src/pages/DailyStreak.tsx",
+    "frontend/src/pages/Home.tsx",
+    "frontend/src/pages/KingdomMap.tsx",
+    "frontend/src/pages/MistakeTracker.tsx",
+    "frontend/src/pages/NightBeforeExam.tsx",
+    "frontend/src/pages/Quiz.tsx",
+    "frontend/src/pages/RapidRevision.tsx",
+    "frontend/src/pages/TimerMode.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

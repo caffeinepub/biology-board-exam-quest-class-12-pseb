@@ -1,0 +1,256 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-the-main-frontend-home-screen-for-angel-showing-a-personalized-welcome-header-e-g-welcome-back-angel-current-xp-bar-with-progress-toward-next-rank-current-rank-badge-bronze-silver-gold-topper-today-s-study-streak-count-and-quick-access-buttons-for-the-4-kingdom-zones-reproduction-realm-genetics-empire-biotechnology-lab-ecology-world",
+      "featureTitle": "Build the main frontend home screen for Angel showing: a personalized welcome header (e.g., 'Welcome back, Angel ⚔️'), current XP bar with progress toward next rank, current rank badge (Bronze/Silver/Gold/Topper), today's study streak count, and quick-access buttons for the 4 Kingdom zones (Reproduction Realm, Genetics Empire, Biotechnology Lab, Ecology World).",
+      "files": [
+        "frontend/src/pages/Home.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-kingdom-map-screen-that-lists-all-chapters-within-a-selected-kingdom-each-chapter-card-must-display-chapter-name-kingdom-label-boss-probability-shown-as-flame-icons-hero-and-final-boss-character-names-chapter-completion-status-locked-in-progress-completed-and-xp-reward-badge-500-xp-weak-chapters-from-user-profile-are-visually-highlighted-as-priority",
+      "featureTitle": "Build a Kingdom Map screen that lists all chapters within a selected kingdom. Each chapter card must display: chapter name, kingdom label, boss probability (shown as flame icons 🔥), hero and final boss character names, chapter completion status (locked/in-progress/completed), and XP reward badge (+500 XP). Weak chapters (from user profile) are visually highlighted as priority.",
+      "files": [
+        "frontend/src/pages/KingdomMap.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-chapter-mission-screen-showing-the-full-rpg-structure-for-a-selected-chapter-1-world-introduction-panel-with-kingdom-name-board-importance-blurb-and-probability-level-2-characters-panel-showing-hero-villain-sidekick-and-final-boss-mapped-to-biological-terms-3-level-system-with-level-1-1-2-mark-level-2-3-mark-level-3-5-mark-board-question-missions-displayed-as-unlockable-stages-4-boss-battle-section-listing-the-most-probable-5-mark-questions-with-answer-structure-outline-diagram-reminder-and-keywords-to-underline-5-xp-reward-display-for-completing-the-chapter",
+      "featureTitle": "Build a Chapter Mission screen showing the full RPG structure for a selected chapter: (1) World Introduction panel with kingdom name, board importance blurb, and probability level; (2) Characters Panel showing hero, villain, sidekick, and final boss mapped to biological terms; (3) Level System with Level 1 (1–2 mark), Level 2 (3 mark), Level 3 (5 mark board question) missions displayed as unlockable stages; (4) Boss Battle section listing the most probable 5-mark questions with answer structure outline, diagram reminder, and keywords to underline; (5) XP reward display for completing the chapter.",
+      "files": [
+        "frontend/src/pages/ChapterMission.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-rapid-revision-mode-screen-accessible-from-each-chapter-it-must-display-a-10-bullet-cheat-sheet-for-the-chapter-5-probable-board-exam-questions-and-5-tricky-terms-with-brief-definitions-include-a-start-quiz-button-that-launches-the-topic-quiz-for-that-chapter",
+      "featureTitle": "Build a Rapid Revision Mode screen accessible from each chapter. It must display: a 10-bullet cheat sheet for the chapter, 5 probable board exam questions, and 5 tricky terms with brief definitions. Include a 'Start Quiz' button that launches the topic quiz for that chapter.",
+      "files": [
+        "frontend/src/pages/RapidRevision.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-quiz-screen-for-each-chapter-topic-with-5-mcqs-radio-buttons-2-short-answer-text-inputs-and-1-long-answer-text-input-on-submission-show-which-answers-were-correct-incorrect-with-a-simple-language-explanation-for-each-wrong-answer-award-50-xp-for-completed-correct-answers-incorrect-questions-are-added-to-the-mistake-tracker",
+      "featureTitle": "Build a Quiz screen for each chapter topic with: 5 MCQs (radio buttons), 2 short-answer text inputs, and 1 long-answer text input. On submission, show which answers were correct/incorrect with a simple language explanation for each wrong answer. Award +50 XP for completed correct answers. Incorrect questions are added to the Mistake Tracker.",
+      "files": [
+        "frontend/src/pages/Quiz.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-board-exam-prediction-mode-screen-when-activated-it-must-display-the-most-repeated-high-probability-topics-across-all-chapters-with-a-hot-badge-show-high-weightage-diagrams-to-study-listed-by-name-per-chapter-display-perfect-answer-format-templates-using-ncert-language-and-sort-chapters-by-exam-probability-high-first",
+      "featureTitle": "Build a Board Exam Prediction Mode screen. When activated, it must: display the most repeated/high-probability topics across all chapters with a 'HOT' badge, show high-weightage diagrams to study (listed by name per chapter), display perfect answer format templates using NCERT language, and sort chapters by exam probability (High first).",
+      "files": [
+        "frontend/src/pages/BoardExamPrediction.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-night-before-exam-mode-screen-when-activated-display-only-ultra-short-bullet-notes-for-each-chapter-max-5-bullets-high-probability-topics-only-filter-out-low-probability-content-list-of-diagrams-to-memorize-and-key-definitions-list-this-mode-must-load-instantly-with-no-extra-navigation",
+      "featureTitle": "Build a Night Before Exam Mode screen. When activated, display only: ultra-short bullet notes for each chapter (max 5 bullets), high-probability topics only (filter out low-probability content), list of diagrams to memorize, and key definitions list. This mode must load instantly with no extra navigation.",
+      "files": [
+        "frontend/src/pages/NightBeforeExam.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-daily-study-streak-tracker-screen-daily-check-in-modal-or-dedicated-page-that-asks-the-user-which-chapter-they-completed-today-how-many-minutes-they-studied-and-what-their-weak-areas-are-on-submission-update-the-streak-counter-and-profile-weak-areas-show-a-motivational-message-and-current-streak-count",
+      "featureTitle": "Build a Daily Study Streak Tracker screen (daily check-in modal or dedicated page) that asks the user: which chapter they completed today, how many minutes they studied, and what their weak areas are. On submission, update the streak counter and profile weak areas. Show a motivational message and current streak count.",
+      "files": [
+        "frontend/src/pages/DailyStreak.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-mistake-tracker-screen-listing-all-questions-the-user-answered-incorrectly-across-all-chapters-each-entry-must-show-chapter-name-question-text-user-s-wrong-answer-and-the-correct-answer-with-explanation-include-a-retry-button-per-question-that-re-launches-just-that-question",
+      "featureTitle": "Build a Mistake Tracker screen listing all questions the user answered incorrectly across all chapters. Each entry must show: chapter name, question text, user's wrong answer, and the correct answer with explanation. Include a 'Retry' button per question that re-launches just that question.",
+      "files": [
+        "frontend/src/pages/MistakeTracker.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-45-minute-timer-mode-screen-with-a-countdown-timer-the-user-selects-a-chapter-to-focus-on-starts-the-45-min-sprint-and-sees-the-timer-counting-down-on-completion-prompt-the-user-to-log-the-session-to-the-streak-tracker-and-award-a-streak-bonus-visual-badge",
+      "featureTitle": "Build a 45-Minute Timer Mode screen with a countdown timer. The user selects a chapter to focus on, starts the 45-min sprint, and sees the timer counting down. On completion, prompt the user to log the session to the streak tracker and award a streak bonus visual badge.",
+      "files": [
+        "frontend/src/pages/TimerMode.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-board-paper-simulation-mode-screen-that-presents-a-timed-mock-exam-pull-1-long-answer-question-5-marks-from-each-kingdom-4-total-and-add-4-short-answer-questions-3-marks-each-and-4-mcqs-simulating-a-board-paper-show-a-3-hour-countdown-timer-after-submission-score-the-paper-and-display-chapter-wise-performance-breakdown",
+      "featureTitle": "Build a Board Paper Simulation Mode screen that presents a timed mock exam. Pull 1 long-answer question (5 marks) from each kingdom (4 total) and add 4 short-answer questions (3 marks each) and 4 MCQs, simulating a board paper. Show a 3-hour countdown timer. After submission, score the paper and display chapter-wise performance breakdown.",
+      "files": [
+        "frontend/src/pages/BoardPaperSimulation.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-an-anime-training-arc-competitive-exam-arena-visual-theme-throughout-the-entire-app-use-a-dark-battlefield-style-background-deep-navy-or-dark-charcoal-with-vivid-accent-colors-electric-gold-yellow-for-xp-and-ranks-red-orange-for-boss-battles-and-danger-warnings-green-for-completed-success-states-use-bold-dramatic-typography-for-chapter-titles-and-mission-headings-include-subtle-particle-or-glowing-border-effects-on-key-action-buttons-the-tone-of-all-ui-text-must-be-energetic-coach-like-and-game-arena-style-e-g-enter-the-arena-boss-incoming-mission-complete-apply-this-theme-consistently-across-all-screens",
+      "featureTitle": "Apply an anime training arc / competitive exam arena visual theme throughout the entire app. Use a dark battlefield-style background (deep navy or dark charcoal) with vivid accent colors (electric gold/yellow for XP and ranks, red/orange for boss battles and danger warnings, green for completed/success states). Use bold dramatic typography for chapter titles and mission headings. Include subtle particle or glowing border effects on key action buttons. The tone of all UI text must be energetic, coach-like, and game-arena style (e.g., 'ENTER THE ARENA', 'BOSS INCOMING', 'MISSION COMPLETE'). Apply this theme consistently across all screens.",
+      "files": [
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-bottom-navigation-bar-or-sidebar-with-tabs-for-home-kingdoms-chapter-map-exam-modes-prediction-night-before-daily-streak-mistake-tracker-and-timer-the-current-active-tab-must-be-visually-highlighted-with-the-gold-accent-color",
+      "featureTitle": "Add a bottom navigation bar (or sidebar) with tabs for: Home, Kingdoms (chapter map), Exam Modes (Prediction + Night Before), Daily Streak, Mistake Tracker, and Timer. The current active tab must be visually highlighted with the gold accent color.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BottomNav.tsx",
+        "frontend/src/components/Layout.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
